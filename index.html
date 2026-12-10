@@ -46,6 +46,7 @@ label{color:#c9c5bc;font-size:12px;font-weight:600}input,select,textarea{width:1
 .cta{padding:55px;border-radius:30px;border:1px solid var(--gold-border);background:radial-gradient(circle at 90% 10%,rgba(215,170,80,.14),transparent 38%),#0d0d0f}.cta p{color:var(--muted);max-width:680px;margin:13px 0 25px}
 .floating-buttons{position:fixed;right:18px;bottom:18px;z-index:900;display:flex;flex-direction:column;gap:10px}.floating-buttons a{width:53px;height:53px;border-radius:50%;display:grid;place-items:center;font-size:21px;box-shadow:0 12px 35px rgba(0,0,0,.4)}.whatsapp{background:var(--green);color:#031007}.call{background:#1b1b20;color:white}.email{background:var(--gold);color:#090909}
 footer{border-top:1px solid var(--border);padding:50px 0 110px;color:var(--muted);font-size:13px}.footer-brand{color:white;font-weight:900}.disclaimer{margin-top:15px;max-width:850px;font-size:11px;color:#68676a}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.error{color:#ff8a80}
 @media(max-width:900px){.nav-links{display:none;position:absolute;top:78px;left:0;right:0;padding:20px;background:#09090b;border-bottom:1px solid var(--border);flex-direction:column;gap:18px}.nav-links.active{display:flex}.mobile-menu{display:block}.navbar>.btn{display:none}.grid-3{grid-template-columns:1fr}.process-grid{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}
 @media(max-width:600px){section{padding:70px 0}.hero{min-height:80vh}.hero h1{font-size:53px}.hero-description{font-size:16px}.hero-stats{gap:22px}.process-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.cta{padding:30px 22px}.logo{font-size:14px}.card{padding:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-content{animation:none}*{transition:none!important}}
@@ -56,7 +57,7 @@ footer{border-top:1px solid var(--border);padding:50px 0 110px;color:var(--muted
 <header>
 <div class="container navbar">
 <a href="#home" class="logo">NIKK <span>RENT AGREEMENT</span></a>
-<button class="mobile-menu" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+<button class="mobile-menu" onclick="toggleMenu()" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
 <nav class="nav-links" id="navLinks">
 <a href="#services" onclick="closeMenu()">Services</a>
 <a href="#calculator" onclick="closeMenu()">Calculator</a>
@@ -111,8 +112,8 @@ footer{border-top:1px solid var(--border);padding:50px 0 110px;color:var(--muted
 <label>Agreement Duration<select id="duration"><option>11 Months</option><option>12 Months</option><option>24 Months</option></select></label>
 <label>Property Type<select id="calcProperty"><option>Residential</option><option>Commercial</option></select></label>
 </div>
-<button class="btn" onclick="calculateRental()">CHECK DETAILS →</button>
-<div class="result-box" id="calculatorResult">Enter your rent and deposit details.</div>
+<button class="btn" type="button" onclick="calculateRental()">CHECK DETAILS →</button>
+<div class="result-box" id="calculatorResult" aria-live="polite">Enter your rent and deposit details.</div>
 </div>
 </div>
 </div>
@@ -136,9 +137,9 @@ footer{border-top:1px solid var(--border);padding:50px 0 110px;color:var(--muted
 <div class="grid-3">
 <div class="card"><h3>Owner</h3><ul><li>Identity / address proof</li><li>Property-related details</li><li>Contact details if required</li></ul></div>
 <div class="card"><h3>Tenant</h3><ul><li>Identity / address proof</li><li>Contact details</li><li>Other details if required</li></ul></div>
-<div class="card"><h3>Property</h3><ul><li>Rental terms</li><li>Rent & deposit</li><li>Parking / furnishing details</li></ul></div>
+<div class="card"><h3>Property</h3><ul><li>Rental terms</li><li>Rent &amp; deposit</li><li>Parking / furnishing details</li></ul></div>
 </div>
-<p style="margin-top:16px;color:#666;font-size:11px">For privacy, do not upload sensitive identity documents through this static website.</p>
+<p style="margin-top:16px;color:#8a8a8e;font-size:11px">For privacy, do not upload sensitive identity documents through this static website.</p>
 </div>
 </section>
 
@@ -155,8 +156,8 @@ footer{border-top:1px solid var(--border);padding:50px 0 110px;color:var(--muted
 <label>Property Type<select id="propertyType"><option>Residential</option><option>Commercial</option></select></label>
 <label>Preferred Date<input id="preferredDate" type="date"></label>
 </div>
-<label>Name<input id="name" type="text" required placeholder="Your name"></label>
-<label>Mobile Number<input id="mobile" type="tel" required inputmode="tel" placeholder="10-digit mobile number"></label>
+<label>Name<input id="name" type="text" required placeholder="Your name" autocomplete="name"></label>
+<label>Mobile Number<input id="mobile" type="tel" required inputmode="tel" placeholder="10-digit mobile number" autocomplete="tel"></label>
 <label>Property Location<input id="location" type="text" required placeholder="Example: Wakad, Pune"></label>
 <div class="form-row">
 <label>Monthly Rent<input id="formRent" type="number" min="0" placeholder="₹"></label>
@@ -164,7 +165,7 @@ footer{border-top:1px solid var(--border);padding:50px 0 110px;color:var(--muted
 </div>
 <label>Notes<textarea id="notes" placeholder="Any specific requirement?"></textarea></label>
 <button type="submit" class="btn">CREATE ENQUIRY →</button>
-<div id="enquiryResult" class="result-box hidden"></div>
+<div id="enquiryResult" class="result-box hidden" aria-live="polite"></div>
 </form>
 </div>
 </div>
@@ -183,7 +184,7 @@ footer{border-top:1px solid var(--border);padding:50px 0 110px;color:var(--muted
 
 <section id="areas">
 <div class="container">
-<div class="section-heading"><div class="kicker">Service Areas</div><h2>West Pune & beyond.</h2><p>Availability can vary. Confirm your exact location on WhatsApp.</p></div>
+<div class="section-heading"><div class="kicker">Service Areas</div><h2>West Pune &amp; beyond.</h2><p>Availability can vary. Confirm your exact location on WhatsApp.</p></div>
 <div class="areas">
 <span class="area">Wakad</span><span class="area">Hinjewadi</span><span class="area">Baner</span><span class="area">Balewadi</span><span class="area">Punawale</span><span class="area">Tathawade</span><span class="area">Ravet</span><span class="area">Pimple Saudagar</span><span class="area">Aundh</span><span class="area">Bavdhan</span><span class="area">Pune</span>
 </div>
@@ -232,151 +233,190 @@ footer{border-top:1px solid var(--border);padding:50px 0 110px;color:var(--muted
 
 <div class="floating-buttons">
 <a class="whatsapp" href="https://wa.me/919321303626?text=Hi%20Nikk%20Rent%20Agreement%2C%20I%20need%20help." aria-label="WhatsApp">
-<svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.01 3C9.38 3 4 8.38 4 15.01c0 2.38.7 4.6 1.9 6.47L4 29l7.7-1.86a11.95 11.95 0 0 0 4.31.8h.01C22.65 27.94 28 22.56 28 15.93 28 9.3 22.65 3 16.01 3zm0 21.6h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.79.92.97-3.7-.24-.38a9.87 9.87 0 0 1-1.53-5.28C5.99 9.5 10.5 5 16.01 5c2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7.02c0 5.51-4.5 10-10 10.68l.09-.01zm5.48-7.46c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+<svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.01 3C9.38 3 4 8.38 4 15.01c0 2.38.7 4.6 1.9 6.47L4 29l7.7-1.86a11.95 11.95 0 0 0 4.31.8h.01C22.65 27.94 28 22.56 28 15.93 28 9.3 22.65 3 16.01 3zm0 21.6h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.79.92.97-3.7-.24-.38a9.87 9.87 0 0 1-1.53-5.28C5.99 9.5 10.5 5 16.01 5c2.65 0 5.14 1.03 7.01 2.91a9.83 9.83 0 0 1 2.9 7.02c0 5.51-4.5 9.67-9.91 9.67zm5.48-7.46c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.24-.46-2.36-1.46-.87-.78-1.46-1.74-1.63-2.04-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
 </a>
 <a class="call" href="tel:+919321303626" aria-label="Call">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z" fill="currentColor"/></svg>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
 </a>
 <a class="email" href="mailto:nikhil94567@gmail.com" aria-label="Email">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6a2 2 0 012-2h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6z" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5l8.5 6 8.5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg>
 </a>
 </div>
 
 <script>
-const WHATSAPP_NUMBER="919321303626";
+(function(){
+  var WA_NUMBER = "919321303626";
 
-function toggleMenu(){document.getElementById("navLinks").classList.toggle("active")}
-function closeMenu(){document.getElementById("navLinks").classList.remove("active")}
+  function $(id){ return document.getElementById(id); }
+  function inr(n){ return "₹" + Number(n).toLocaleString("en-IN"); }
+  function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
 
-function formatMoney(value){
-return "₹"+Number(value||0).toLocaleString("en-IN");
-}
+  /* ---------- Mobile menu ---------- */
+  window.toggleMenu = function(){
+    var nav = $("navLinks");
+    var open = nav.classList.toggle("active");
+    var btn = document.querySelector(".mobile-menu");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "✕" : "☰";
+  };
+  window.closeMenu = function(){
+    var nav = $("navLinks");
+    nav.classList.remove("active");
+    var btn = document.querySelector(".mobile-menu");
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "☰";
+  };
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") window.closeMenu();
+  });
 
-function calculateRental(){
-const rent=Number(document.getElementById("rent").value||0);
-const deposit=Number(document.getElementById("deposit").value||0);
-const duration=document.getElementById("duration").value;
-const property=document.getElementById("calcProperty").value;
+  /* ---------- Calculator ---------- */
+  window.calculateRental = function(){
+    var out = $("calculatorResult");
+    var rent = parseFloat($("rent").value);
+    var deposit = parseFloat($("deposit").value);
+    var duration = $("duration").value;
+    var type = $("calcProperty").value;
+    var months = parseInt(duration, 10);
 
-if(!rent&&!deposit){
-document.getElementById("calculatorResult").innerHTML="<strong>Please enter your rent or deposit.</strong>";
-return;
-}
+    out.classList.remove("error");
+    if (!(rent > 0)) {
+      out.classList.add("error");
+      out.textContent = "Please enter a valid monthly rent.";
+      return;
+    }
+    if (isNaN(deposit) || deposit < 0) deposit = 0;
 
-const message=`Hi Nikk Rent Agreement,
+    var total = rent * months;
+    var depositMonths = deposit / rent;
+    var depositText = deposit > 0
+      ? inr(deposit) + " (about " + (Math.round(depositMonths * 10) / 10) + " months of rent)"
+      : "Not specified";
 
-I checked the rental details.
+    out.innerHTML = "";
+    var lines = [
+      ["Property type", type],
+      ["Duration", duration],
+      ["Monthly rent", inr(rent)],
+      ["Security deposit", depositText],
+      ["Total rent for term", inr(total)]
+    ];
+    lines.forEach(function(l){
+      var d = document.createElement("div");
+      var s = document.createElement("strong");
+      s.textContent = l[0] + ": ";
+      d.appendChild(s);
+      d.appendChild(document.createTextNode(l[1]));
+      out.appendChild(d);
+    });
+    var note = document.createElement("div");
+    note.style.marginTop = "10px";
+    note.style.fontSize = "11px";
+    note.textContent = "Indicative figures only. Official stamp duty and registration charges, if applicable, must be confirmed separately.";
+    out.appendChild(note);
 
-Property: ${property}
-Monthly Rent: ${formatMoney(rent)}
-Deposit: ${formatMoney(deposit)}
-Duration: ${duration}
+    var msg = "Hi Nikk Rent Agreement, I want to check a rental agreement.\n" +
+      "Property: " + type + "\nDuration: " + duration + "\nMonthly Rent: " + inr(rent) +
+      "\nDeposit: " + (deposit > 0 ? inr(deposit) : "Not specified");
+    var actions = document.createElement("div");
+    actions.className = "result-actions";
+    var a = document.createElement("a");
+    a.className = "btn btn-green";
+    a.href = waLink(msg);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "SEND ON WHATSAPP →";
+    actions.appendChild(a);
+    out.appendChild(actions);
+  };
 
-Please guide me for the next steps.`;
+  /* ---------- Enquiry form ---------- */
+  function makeEnquiryId(){
+    var d = new Date();
+    var pad = function(n){ return String(n).padStart(2, "0"); };
+    var rand = Math.floor(1000 + Math.random() * 9000);
+    return "NRA-" + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + rand;
+  }
 
-document.getElementById("calculatorResult").innerHTML=`
-<strong>Rental Details</strong><br><br>
-Property: ${property}<br>
-Monthly Rent: ${formatMoney(rent)}<br>
-Security Deposit: ${formatMoney(deposit)}<br>
-Duration: ${duration}<br><br>
-<a class="btn btn-green" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}">SEND DETAILS ON WHATSAPP →</a>`;
-}
+  window.submitEnquiry = function(e){
+    e.preventDefault();
+    var box = $("enquiryResult");
+    box.classList.remove("hidden", "error");
+    box.innerHTML = "";
 
-function generateEnquiryID(){
-const year=new Date().getFullYear();
-const number=String(Date.now()).slice(-6);
-return `NRA-${year}-${number}`;
-}
+    var name = $("name").value.trim();
+    var mobileRaw = $("mobile").value.trim();
+    var mobile = mobileRaw.replace(/[^\d]/g, "");
+    if (mobile.length === 12 && mobile.indexOf("91") === 0) mobile = mobile.slice(2);
+    if (mobile.length === 11 && mobile.charAt(0) === "0") mobile = mobile.slice(1);
+    var location = $("location").value.trim();
 
-function submitEnquiry(event){
-event.preventDefault();
+    if (!name || !location) {
+      box.classList.add("error");
+      box.textContent = "Please fill in your name and property location.";
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      box.classList.add("error");
+      box.textContent = "Please enter a valid 10-digit Indian mobile number.";
+      $("mobile").focus();
+      return;
+    }
 
-const enquiryID=generateEnquiryID();
-const role=document.getElementById("role").value;
-const agreement=document.getElementById("agreement").value;
-const propertyType=document.getElementById("propertyType").value;
-const preferredDate=document.getElementById("preferredDate").value||"Not specified";
-const name=document.getElementById("name").value.trim();
-const mobile=document.getElementById("mobile").value.trim();
-const location=document.getElementById("location").value.trim();
-const rent=document.getElementById("formRent").value||"Not specified";
-const deposit=document.getElementById("formDeposit").value||"Not specified";
-const notes=document.getElementById("notes").value.trim()||"None";
-const cleanMobile=mobile.replace(/\D/g,"");
+    var id = makeEnquiryId();
+    var role = $("role").value;
+    var agreement = $("agreement").value;
+    var ptype = $("propertyType").value;
+    var date = $("preferredDate").value;
+    var rent = parseFloat($("formRent").value);
+    var dep = parseFloat($("formDeposit").value);
+    var notes = $("notes").value.trim();
 
-if(cleanMobile.length<10||cleanMobile.length>12){
-alert("Please enter a valid mobile number.");
-return;
-}
+    var msg = "Hi Nikk Rent Agreement, I want to start a rent agreement.\n\n" +
+      "Enquiry ID: " + id + "\n" +
+      "Role: " + role + "\n" +
+      "Agreement: " + agreement + "\n" +
+      "Property Type: " + ptype + "\n" +
+      "Name: " + name + "\n" +
+      "Mobile: +91 " + mobile + "\n" +
+      "Location: " + location + "\n" +
+      "Preferred Date: " + (date || "Not specified") + "\n" +
+      "Monthly Rent: " + (rent > 0 ? inr(rent) : "Not specified") + "\n" +
+      "Deposit: " + (dep > 0 ? inr(dep) : "Not specified") + "\n" +
+      "Notes: " + (notes || "None");
 
-const enquiryData={enquiryID,role,agreement,propertyType,preferredDate,location,createdAt:new Date().toISOString()};
-localStorage.setItem("nikk_last_enquiry",JSON.stringify(enquiryData));
+    var title = document.createElement("div");
+    var s = document.createElement("strong");
+    s.textContent = "Enquiry ID: " + id;
+    title.appendChild(s);
+    box.appendChild(title);
 
-const message=`Hi Nikk Rent Agreement,
+    var p = document.createElement("div");
+    p.style.marginTop = "6px";
+    p.textContent = "Thank you, " + name + ". Your enquiry is ready. Tap the button below to send it on WhatsApp.";
+    box.appendChild(p);
 
-Enquiry ID: ${enquiryID}
+    var actions = document.createElement("div");
+    actions.className = "result-actions";
+    var a = document.createElement("a");
+    a.className = "btn btn-green";
+    a.href = waLink(msg);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "SEND ON WHATSAPP →";
+    actions.appendChild(a);
+    box.appendChild(actions);
 
-Role: ${role}
-Agreement: ${agreement}
-Property: ${propertyType}
-Name: ${name}
-Mobile: ${mobile}
-Location: ${location}
-Monthly Rent: ${rent}
-Deposit: ${deposit}
-Preferred Date: ${preferredDate}
-Notes: ${notes}`;
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
 
-const whatsappURL="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
-const result=document.getElementById("enquiryResult");
-result.classList.remove("hidden");
-result.innerHTML=`
-<strong>Enquiry Created Successfully</strong><br><br>
-Enquiry ID: <strong>${enquiryID}</strong><br><br>
-Your WhatsApp message is ready.<br><br>
-<a class="btn btn-green" target="_blank" href="${whatsappURL}">SEND ON WHATSAPP →</a><br><br>
-<button type="button" class="btn btn-outline" onclick="printEnquiry()">PRINT SUMMARY</button>`;
-}
-
-function printEnquiry(){
-const saved=localStorage.getItem("nikk_last_enquiry");
-
-if(!saved){alert("No enquiry found.");return}
-
-const data=JSON.parse(saved);
-const printWindow=window.open("","_blank","width=750,height=850");
-
-if(!printWindow){alert("Please allow pop-ups to print.");return}
-
-printWindow.document.write(`
-<!DOCTYPE html>
-<html>
-<head>
-<title>${data.enquiryID}</title>
-<style>
-body{font-family:Arial;padding:45px;color:#222;line-height:1.7}
-h1{color:#9a7228}h2{margin-top:30px}hr{border:0;border-top:1px solid #ddd;margin:25px 0}.small{color:#777;font-size:12px}
-</style>
-</head>
-<body>
-<h1>Nikk Rent Agreement</h1>
-<h2>Enquiry Summary</h2><hr>
-<p><strong>Enquiry ID:</strong> ${data.enquiryID}</p>
-<p><strong>Role:</strong> ${data.role}</p>
-<p><strong>Agreement:</strong> ${data.agreement}</p>
-<p><strong>Property:</strong> ${data.propertyType}</p>
-<p><strong>Location:</strong> ${data.location}</p>
-<p><strong>Preferred Date:</strong> ${data.preferredDate}</p>
-<hr>
-<p class="small">This is a private service enquiry. Official statutory charges and legal requirements should be confirmed separately.</p>
-</body>
-</html>`);
-printWindow.document.close();
-printWindow.focus();
-setTimeout(()=>printWindow.print(),400);
-}
+  /* ---------- Preferred date: no past dates ---------- */
+  var pd = $("preferredDate");
+  if (pd) {
+    var t = new Date();
+    pd.min = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  }
+})();
 </script>
-
 </body>
 </html>
